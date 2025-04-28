@@ -239,7 +239,7 @@ DomainVarDecl infers DomainVarDecl:
 ;
 
 SizeDefineDecl infers SizeDefineDecl:
-    value=INT  | name=[DefineDecl:ID] | '(' arithExp=TemporalExpression  ')'
+    value=INT  | sizeDef=[DefineDecl:ID] | '(' arithExp=TemporalExpression  ')'
 ;
 
 TOK_SEMI returns string:
@@ -251,7 +251,7 @@ TOK_SEMI returns string:
 
 terminal ID returns string:'^'? ('a' ..'z' | 'A' ..'Z' | '_' )('a' ..'z' | 'A' ..'Z' | '_' | '0' ..'9' )*;
 terminal INT returns number:'0' ..'9'+;
-terminal STRING returns string:'"' ('\\' . |  !('\\' | '"' ))*'"'  | "'" ('\\' . |  !('\\' | "'" ))*"'";
+terminal STRING returns string:'"' ('\\' ('"' | '\\' | 'n' | 'r' | 't') | !('\\' | '"'))* '"';
 hidden terminal ML_COMMENT: /\/\*[\s\S]*?\*\//;
 hidden terminal SL_COMMENT: /\/\/[^\n\r]*/;
 hidden terminal WS returns string:(' ' | '\t' | '\r' | '\n' )+;
