@@ -1,0 +1,15 @@
+{
+    "projectName": "Spectra",
+    "languages": [{
+        "id": "spectra",
+        "grammar": "src/language/spectra.langium",
+        "fileExtensions": [".spectra"],
+        "textMate": {
+            "out": "syntaxes/spectra.tmLanguage.json"
+        },
+        "monarch": {
+            "out": "src/syntaxes/spectra.monarch.ts"
+        }
+    }],
+    "out": "src/language/generated"
+}
