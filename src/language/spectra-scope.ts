@@ -24,17 +24,17 @@ export class SpectraScopeComputation extends DefaultScopeComputation {
             }
         }
 
-        // if (node.$type === 'TypeDef') {
-        //     // Add the type to the scope of the model
-        //     const model = node.$container;
-        //     if (model) {
-        //         const name = this.nameProvider.getName(node);
-        //         if (name) {
-        //             const description = this.descriptions.createDescription(node, name, document);
-        //             scopes.add(model, description);
-        //         }
-        //     }
-        // }
+        const typeDefNode = node as GenericAstNode;
+        if (typeDefNode.const) {
+            const constants = Array.isArray(typeDefNode.const) ? typeDefNode.const : [];
+            for (const constant of constants) {
+                const constantName = this.nameProvider.getName(constant);
+                if (constantName) {
+                    const constantDescription = this.descriptions.createDescription(constant, constantName, document);
+                    scopes.add(document.parseResult.value, constantDescription); // Add to the global scope
+                }
+            }
+        }
     }
 }
 
