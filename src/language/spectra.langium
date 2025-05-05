@@ -40,7 +40,7 @@ Referrable infers Referrable:
     Var | TypeConstant | DefineDecl | TypedParam 
     | PatternParam | Monitor | Counter 
     | DefineRegExpDecl | DomainVarDecl
-    | TypedParamList
+    | TypedParamList | VarDecl
 ;
 
 TypeConstant infers TypeConstant:
@@ -183,7 +183,7 @@ TemporalUnaryExpr infers TemporalExpression:
 ;
 
 TemporalPrimaryExpr infers TemporalExpression:
-    Constant | '(' QuantifierExpr ')'  | {infer TemporalPrimaryExpr} ((ID | predPatt=[PredicateOrPatternReferrable:ID])  ('(' predPattParams+=TemporalInExpr  (',' predPattParams+=TemporalInExpr  )* ')'  | '()' ) | operator=('-' | '!' ) tpe=TemporalPrimaryExpr   | pointer=[Referrable:ID] ('[' index+=TemporalInExpr  ']' )*  | operator='next'  '(' temporalExpression=TemporalInExpr  ')'  | operator='regexp'  '(' (regexp=RegExp  | regexpPointer=[DefineRegExpDecl:ID] )')'  | pointer=[Referrable:ID] operator='.all'   | pointer=[Referrable:ID] operator='.any'   | pointer=[Referrable:ID] operator='.prod'   | pointer=[Referrable:ID] operator='.sum'   | pointer=[Referrable:ID] operator='.min'   | pointer=[Referrable:ID] operator='.max'   )
+    Constant | '(' QuantifierExpr ')'  | {infer TemporalPrimaryExpr} ((predPatt=[PredicateOrPatternReferrable:ID])  ('(' predPattParams+=TemporalInExpr  (',' predPattParams+=TemporalInExpr  )* ')'  | '()' ) | operator=('-' | '!' ) tpe=TemporalPrimaryExpr   | pointer=[Referrable:ID] ('[' index+=TemporalInExpr  ']' )*  | operator='next'  '(' temporalExpression=TemporalInExpr  ')'  | operator='regexp'  '(' (regexp=RegExp  | regexpPointer=[DefineRegExpDecl:ID] )')'  | pointer=[Referrable:ID] operator='.all'   | pointer=[Referrable:ID] operator='.any'   | pointer=[Referrable:ID] operator='.prod'   | pointer=[Referrable:ID] operator='.sum'   | pointer=[Referrable:ID] operator='.min'   | pointer=[Referrable:ID] operator='.max'   )
 ;
 
 PredicateOrPatternReferrable infers PredicateOrPatternReferrable:
@@ -253,6 +253,6 @@ terminal ID returns string:'^'? ('a' ..'z' | 'A' ..'Z' | '_' )('a' ..'z' | 'A' .
 terminal INT returns number:'0' ..'9'+;
 terminal STRING returns string:'"' ('\\' ('"' | '\\' | 'n' | 'r' | 't') | !('\\' | '"'))* '"';
 hidden terminal ML_COMMENT: /\/\*[\s\S]*?\*\//;
-hidden terminal SL_COMMENT: /\/\/[^\n\r]*/;
+hidden terminal SL_COMMENT: /\/\/[^\n\r]*|--[^\n\r]*/;
 hidden terminal WS returns string:(' ' | '\t' | '\r' | '\n' )+;
 // terminal ANY_OTHER returns string:.;
