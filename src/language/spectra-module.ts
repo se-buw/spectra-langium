@@ -1,8 +1,10 @@
-import { type Module, inject } from 'langium';
+import { DeepPartial, type Module, inject } from 'langium';
 import { createDefaultModule, createDefaultSharedModule, type DefaultSharedModuleContext, type LangiumServices, type LangiumSharedServices, type PartialLangiumServices } from 'langium/lsp';
 import { SpectraGeneratedModule, SpectraGeneratedSharedModule } from './generated/module.js';
 import { SpectraValidator, registerValidationChecks } from './spectra-validator.js';
 import { SpectraScopeComputation } from './spectra-scope.js';
+import { SpectraWorkspaceManager } from './SpectraWorkspaceManager.js';
+import { SpectraCodeActionProvider } from './spectra-code-actions.js';
 
 
 /**
@@ -32,6 +34,9 @@ export const SpectraModule: Module<SpectraServices, PartialLangiumServices & Spe
     references: {
         ScopeComputation: (services) => new SpectraScopeComputation(services)
     },
+    lsp: {
+        CodeActionProvider: (services) => new SpectraCodeActionProvider(services),
+    },
 };
 
 /**
@@ -55,7 +60,8 @@ export function createSpectraServices(context: DefaultSharedModuleContext): {
 } {
     const shared = inject(
         createDefaultSharedModule(context),
-        SpectraGeneratedSharedModule
+        SpectraGeneratedSharedModule,
+        SpectraSharedModule
     );
     const Spectra = inject(
         createDefaultModule({ shared }),
@@ -70,4 +76,12 @@ export function createSpectraServices(context: DefaultSharedModuleContext): {
         shared.workspace.ConfigurationProvider.initialized({});
     }
     return { shared, Spectra };
+}
+
+export type SpectraSharedServices = LangiumSharedServices;
+
+export const SpectraSharedModule:  Module<SpectraSharedServices, DeepPartial<SpectraSharedServices>> = {
+    workspace: {
+        WorkspaceManager: (services) => new SpectraWorkspaceManager(services)
+    }
 }
