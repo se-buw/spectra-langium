@@ -45,7 +45,7 @@ export class SpectraValidator {
 
             if (importUrls.length === 0 || !importUrls.some((url: string) => url.includes('DwyerPatterns.spectra'))) {
                 dwyerPatternCalls.forEach(call =>
-                    accept('error',
+                    accept('warning',
                         'Dwyer patterns are used but no import statement is found. Please import "DwyerPatterns.spectra"',
                         {
                             node: call,
