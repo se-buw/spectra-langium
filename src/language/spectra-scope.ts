@@ -1,4 +1,11 @@
-import { AstNode, GenericAstNode, DefaultScopeComputation, LangiumCoreServices, LangiumDocument, PrecomputedScopes, } from "langium";
+import {
+    AstNode,
+    GenericAstNode,
+    DefaultScopeComputation,
+    LangiumCoreServices,
+    LangiumDocument,
+    PrecomputedScopes,
+} from "langium";
 import { isReferrable, isTypeDef, isVar, isVarDecl, TypeDef, Var, VarDecl } from "./generated/ast.js";
 
 export class SpectraScopeComputation extends DefaultScopeComputation {
@@ -26,7 +33,6 @@ export class SpectraScopeComputation extends DefaultScopeComputation {
         }
 
         if (container && isTypeDef(node)) {
-            console.log("Container: ", container);
             const typeDefNode = node as TypeDef;
             const constants = Array.isArray(typeDefNode.type.const) ? typeDefNode.type.const : [];
             for (const constant of constants) {
@@ -63,4 +69,3 @@ export class SpectraScopeComputation extends DefaultScopeComputation {
         }
     }
 }
-

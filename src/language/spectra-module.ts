@@ -11,7 +11,7 @@ import { SpectraGeneratedModule, SpectraGeneratedSharedModule } from './generate
 import { SpectraValidator, registerValidationChecks } from './spectra-validator.js';
 import { SpectraScopeComputation } from './spectra-scope.js';
 import { SpectraScopeProvider } from './spectra-scope-provider.js';
-import { SpectraWorkspaceManager } from './SpectraWorkspaceManager.js';
+import { SpectraWorkspaceManager } from './spectra-workspace-manager.js';
 import { SpectraCodeActionProvider } from './spectra-code-actions.js';
 
 

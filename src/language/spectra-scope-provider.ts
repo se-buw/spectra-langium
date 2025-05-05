@@ -2,7 +2,7 @@ import { DefaultScopeProvider, ReferenceInfo, Scope } from 'langium';
 import { LangiumServices } from 'langium/lsp';
 import { AstUtils, StreamScope } from 'langium';
 import { isModel } from './generated/ast.js';
-import { DWYER_PATTERNS_URI } from './SpectraWorkspaceManager.js';
+import { DWYER_PATTERNS_URI } from './spectra-workspace-manager.js';
 import { URI } from 'vscode-uri';
 
 export class SpectraScopeProvider extends DefaultScopeProvider {
