@@ -39,36 +39,42 @@ export class SpectraScopeComputation extends DefaultScopeComputation {
 
         if (container && isTypeDef(node)) {
             const typeDefNode = node as TypeDef;
-            const constants = Array.isArray(typeDefNode.type.const) ? typeDefNode.type.const : [];
-            for (const constant of constants) {
-                const constantName = this.nameProvider.getName(constant);
-                if (constantName) {
-                    const constantDescription = this.descriptions.createDescription(constant, constantName, document);
-                    symbols.add(container, constantDescription);
+            const constants = typeDefNode.type?.const;
+            if (Array.isArray(constants)) {
+                for (const constant of constants) {
+                    const constantName = this.nameProvider.getName(constant);
+                    if (constantName) {
+                        const constantDescription = this.descriptions.createDescription(constant, constantName, document);
+                        symbols.add(container, constantDescription);
+                    }
                 }
             }
         }
 
         if (container && isVar(node)) {
             const typeDefNode = node as Var;
-            const constants = Array.isArray(typeDefNode.type.const) ? typeDefNode.type.const : [];
-            for (const constant of constants) {
-                const constantName = this.nameProvider.getName(constant);
-                if (constantName) {
-                    const constantDescription = this.descriptions.createDescription(constant, constantName, document);
-                    symbols.add(container, constantDescription);
+            const constants = typeDefNode.type?.const;
+            if (Array.isArray(constants)) {
+                for (const constant of constants) {
+                    const constantName = this.nameProvider.getName(constant);
+                    if (constantName) {
+                        const constantDescription = this.descriptions.createDescription(constant, constantName, document);
+                        symbols.add(container, constantDescription);
+                    }
                 }
             }
         }
 
         if (container && isVarDecl(node)) {
             const typeDefNode = node as VarDecl;
-            const constants = Array.isArray(typeDefNode.type.const) ? typeDefNode.type.const : [];
-            for (const constant of constants) {
-                const constantName = this.nameProvider.getName(constant);
-                if (constantName) {
-                    const constantDescription = this.descriptions.createDescription(constant, constantName, document);
-                    symbols.add(container, constantDescription);
+            const constants = typeDefNode.type?.const;
+            if (Array.isArray(constants)) {
+                for (const constant of constants) {
+                    const constantName = this.nameProvider.getName(constant);
+                    if (constantName) {
+                        const constantDescription = this.descriptions.createDescription(constant, constantName, document);
+                        symbols.add(container, constantDescription);
+                    }
                 }
             }
         }
