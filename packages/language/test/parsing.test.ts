@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, test } from "vitest";
 import { EmptyFileSystem } from "langium";
 import { parseHelper } from "langium/test";
-import type { Model } from "spectra-language";
-import { createSpectraServices } from "spectra-language";
+import type { Model } from "@se-buw/spectra-language";
+import { createSpectraServices } from "@se-buw/spectra-language";
 
 let services: ReturnType<typeof createSpectraServices>;
 let parse:    ReturnType<typeof parseHelper<Model>>;

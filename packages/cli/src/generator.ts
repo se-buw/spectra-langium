@@ -1,4 +1,4 @@
-import type { Model } from 'spectra-language';
+import type { Model } from '@se-buw/spectra-language';
 import { expandToNode, toString } from 'langium/generate';
 import * as fs from 'node:fs';
 import * as path from 'node:path';

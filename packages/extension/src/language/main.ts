@@ -1,7 +1,7 @@
 import { startLanguageServer } from 'langium/lsp';
 import { NodeFileSystem } from 'langium/node';
 import { createConnection, ProposedFeatures } from 'vscode-languageserver/node.js';
-import { createSpectraServices } from 'spectra-language';
+import { createSpectraServices } from '@se-buw/spectra-language';
 
 // Create a connection to the client
 const connection = createConnection(ProposedFeatures.all);

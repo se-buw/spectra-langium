@@ -1,5 +1,5 @@
-import type { Model } from 'spectra-language';
-import { createSpectraServices, SpectraLanguageMetaData } from 'spectra-language';
+import type { Model } from '@se-buw/spectra-language';
+import { createSpectraServices, SpectraLanguageMetaData } from '@se-buw/spectra-language';
 import chalk from 'chalk';
 import { Command } from 'commander';
 import { extractAstNode } from './util.js';
